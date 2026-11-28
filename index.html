@@ -101,11 +101,15 @@ header{display:flex;align-items:center;gap:clamp(20px,3vw,40px);padding:24px cla
 /* news */
 .news{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .news li{display:grid;grid-template-columns:7em 6.5em minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-.news li>div:not(.thumb){display:contents}
-.news time{order:-1;font:500 14px Montserrat,sans-serif;color:var(--mute);margin:0;white-space:nowrap}
+.news time{font:500 14px Montserrat,sans-serif;color:var(--mute);margin:0;white-space:nowrap}
 .pill{justify-self:start;font-size:12px;font-weight:500;border:1px solid var(--ink);padding:1px 10px;line-height:1.7}
 .news b{font-weight:500;font-size:15px;line-height:1.8}
-@media(max-width:560px){.news li{grid-template-columns:auto minmax(0,1fr)}.news b{grid-column:1/-1}}
+.nb b{display:block}
+.nl{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px}
+.nl a{font-size:14px;font-weight:500;border-bottom:1px solid var(--ink);padding:4px 0}
+.np{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;max-width:560px}
+.np div{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;font-size:12px;color:var(--mute)}
+@media(max-width:560px){.news li{grid-template-columns:auto minmax(0,1fr)}.nb{grid-column:1/-1}}
 /* member */
 .cats{display:none}
 .cats a{font-size:clamp(16px,1.4vw,20px);font-weight:700;display:inline-flex;align-items:center;gap:12px;min-height:44px}
@@ -425,8 +429,17 @@ const pubs={
 
 
 $('resList').innerHTML=res.map(r=>`<li><svg viewBox="0 0 44 44">${ico[r[0]]}</svg><div><h3>${bi(r[1],r[2])}</h3><div class="tags">${r[5].map(t=>`<span>${t}</span>`).join('')}</div></div><p>${bi(r[3],r[4])}</p></li>`).join('');
-const ntag=['着任','研究発表','研究発表','研究費','論文'],ntagE=['News','Talk','Talk','Grant','Paper'];
-$('newsList').innerHTML=news.map((n,i)=>`<li><div class="thumb" hidden><svg class="ml tml" viewBox="-2 -2 140 84" aria-hidden="true"><path d="M0 80V16L16 0V80Z M16 0L42 26V48L16 22Z M42 26L68 0V22L42 48Z M68 0H84V64L68 80Z M68 80L84 64H112V80Z M120 64H136V80H120Z" fill="currentColor"/></svg></div><div><span class="pill">${bi(ntag[i],ntagE[i])}</span><time>${n[0]}</time><b>${bi(n[1],n[2])}</b></div></li>`).join('');
+const newsItems=[
+ {d:'2026.11',tag:['研究発表','Presentation'],
+  ja:'マルトノ講師が、中国・広州で開催された PRICAI 2026 ワークショップ（PKAW 2026）にて、論文「Structuring Tacit Coaching Knowledge for AI-Assisted Sprint Feedback」を発表しました。',
+  en:'Niken P. Martono presented the paper “Structuring Tacit Coaching Knowledge for AI-Assisted Sprint Feedback” at the PRICAI 2026 workshop PKAW 2026 in Guangzhou, China.',
+  links:[['論文','Paper','https://link.springer.com/chapter/10.1007/978-981-92-8153-4_12'],['論文集','Proceedings','https://link.springer.com/book/10.1007/978-981-92-8153-4']]},
+ {d:'2026.04',tag:['研究室','Lab'],
+  ja:'公立諏訪東京理科大学 工学部 情報応用工学科にマルトノ研究室が発足しました。1期生とともに活動を開始しています。',
+  en:'Martono Lab was established in the Department of Applied Information Engineering, Suwa University of Science, and began its first year with its first students.',
+  photos:3}
+];
+$('newsList').innerHTML=newsItems.map(n=>`<li><time>${n.d}</time><span class="pill">${bi(n.tag[0],n.tag[1])}</span><div class="nb"><b>${bi(n.ja,n.en)}</b>${n.links?`<div class="nl">${n.links.map(l=>`<a href="${l[2]}">${bi(l[0],l[1])} ↗</a>`).join('')}</div>`:''}${n.photos?`<div class="np">${Array.from({length:n.photos},()=>`<div>${bi('写真','Photo')}</div>`).join('')}</div>`:''}</div></li>`).join('');
 const tl=[...edu.slice().reverse().map(e=>[e[0],e[1],e[2]]),...career.slice().reverse().map(c=>[c[0].slice(0,4),c[1],c[2]])].sort((a,b)=>a[0]-b[0]);
 $('tl').innerHTML=tl.map(t=>`<li><b>${t[0]}</b><span>${bi(t[1],t[2])}</span></li>`).join('');
 const studs=[
