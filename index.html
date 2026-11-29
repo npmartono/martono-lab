@@ -58,13 +58,14 @@ header{display:flex;align-items:center;gap:clamp(20px,3vw,40px);padding:24px cla
 .scroll i{display:block;width:1px;height:64px;background:var(--ink)}
 .pic{position:relative;height:clamp(320px,48vw,680px);background:var(--soft);overflow:hidden}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.catch{position:absolute;left:clamp(20px,4vw,64px);bottom:0;background:var(--bg);padding:clamp(28px,3vw,48px) clamp(28px,4vw,64px) 0 0;max-width:min(620px,70%);z-index:2}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(0,0,0,.62) 0%,rgba(0,0,0,.28) 38%,rgba(0,0,0,0) 62%);pointer-events:none}
+.catch{position:absolute;left:calc(clamp(20px,4vw,64px) + clamp(24px,3.5vw,56px));bottom:clamp(24px,3.5vw,56px);max-width:min(620px,75%);z-index:2;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .catch p{margin:0}
-.cl{display:flex;align-items:center;gap:14px;font:600 13px Montserrat,sans-serif;letter-spacing:.06em;margin-bottom:18px!important}
-.cl::before{content:"";width:40px;height:1px;background:var(--ink)}
-.cj{font-weight:700;font-size:clamp(26px,3vw,44px);line-height:1.32;letter-spacing:.02em}
-.ce{margin-top:18px!important;font-size:14px;color:var(--mute)}
-@media(max-width:700px){.catch{position:static;max-width:none;padding:28px 0 0}}
+.cl{display:flex;align-items:center;gap:14px;font:600 13px Montserrat,sans-serif;letter-spacing:.06em;margin-bottom:16px!important}
+.cl::before{content:"";width:40px;height:1px;background:#fff}
+.cj{font-weight:700;font-size:clamp(24px,3vw,44px);line-height:1.32;letter-spacing:.02em}
+.ce{margin-top:14px!important;font-size:14px;color:rgba(255,255,255,.88)}
+@media(max-width:700px){.pic{height:420px}.catch{left:calc(20px + 20px);bottom:22px;max-width:calc(100% - 80px)}.cj{font-size:26px}.ce{font-size:13px}}
 
 /* sections */
 .sec{padding:clamp(72px,9vw,130px) 0 0}
@@ -138,6 +139,7 @@ header{display:flex;align-items:center;gap:clamp(20px,3vw,40px);padding:24px cla
 .facts div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:14px;padding:8px 0;border-top:1px solid var(--line)}
 .facts dt{font-weight:700}.facts dd{margin:0}
 .facts a{text-decoration:underline;text-underline-offset:3px}
+.plinks{display:flex;flex-wrap:wrap;gap:4px 22px}.plinks a{padding:4px 0;font-weight:500}
 
 @media(max-width:640px){.person{grid-template-columns:1fr}.portrait{max-width:280px}}
 .students{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,60px);margin-top:clamp(56px,6vw,88px)}
@@ -248,7 +250,7 @@ footer small{font:500 12px Montserrat,sans-serif;color:var(--mute)}
         <div><dt><span class="ja">専門</span><span class="en">Fields</span></dt><dd><span class="ja">機械学習、深層学習、信号処理、社会シミュレーション</span><span class="en">Machine learning, deep learning, signal processing, social simulation</span></dd></div>
         <div><dt><span class="ja">担当授業</span><span class="en">Teaching</span></dt><dd><span class="ja">情報システム概論、機械学習理論・演習、Webプログラミング・データベース演習、メディアデザイン・演習、ゼミナール、卒業研究</span><span class="en">Introduction to Information Systems, Machine Learning Theory and Exercise, Web Programming and Database Exercise, Media Design and Exercise, Seminar, Bachelor thesis</span></dd></div>
         <div><dt><span class="ja">所属学会</span><span class="en">Societies</span></dt><dd>IEEE, IEEE EMBS, ACM, ACM SIGCSE, <span class="ja">人工知能学会</span><span class="en">JSAI</span></dd></div>
-        <div><dt>ORCID</dt><dd><a href="https://orcid.org/0000-0003-0204-9230">0000-0003-0204-9230</a></dd></div>
+        <div><dt><span class="ja">リンク</span><span class="en">Links</span></dt><dd class="plinks"><a href="https://scholar.google.com/citations?user=08Q13TEAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="https://researchmap.jp/nikenmartono">researchmap ↗</a><a href="https://www.linkedin.com/in/niken-martono-0a19a4165/">LinkedIn ↗</a><a href="https://orcid.org/0000-0003-0204-9230">ORCID ↗</a></dd></div>
       </dl>
     </div>
   </div>
