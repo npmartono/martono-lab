@@ -161,16 +161,33 @@ html[data-lang=ja] .item p,html[data-lang=ja] .prose p{letter-spacing:.02em}
 #news .photos{grid-template-columns:repeat(var(--n,2),minmax(0,150px))}
 #news .photos img{aspect-ratio:4/3}
 @media(max-width:520px){#news .photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+header{position:relative;z-index:20}
+header .col{position:relative}
+.lang{margin-left:auto}
+.menu{position:relative}
+.mbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--bg)}
+.mbtn:hover{border-color:var(--ink)}
+.mbtn i{font-style:normal;font-size:11px;transition:transform .2s}
+.mbtn[aria-expanded=true]{border-color:var(--ink)}
+.mbtn[aria-expanded=true] i{transform:rotate(180deg)}
+.mpanel{position:absolute;right:0;top:calc(100% + 10px);width:min(640px,calc(100vw - 40px));background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.08);padding:22px 26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px}
+.mpanel[hidden]{display:none}
+.mpanel a{display:block;padding:4px 0}
+.mpanel b{display:block;font:700 16px/1.15 var(--sans);letter-spacing:.01em;text-transform:uppercase;color:var(--ink)}
+.mpanel small{display:block;font:500 11px/1.5 var(--sans);color:var(--soft);margin-top:4px}
+.mpanel a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media(max-width:600px){.mpanel{grid-template-columns:repeat(2,minmax(0,1fr));right:-4px}}
 </style>
 </head>
 <body>
 
 <header><div class="col">
   <a class="brand" href="#top"><svg class="ml" viewBox="-2 -2 140 84" aria-hidden="true"><path d="M0 80V16L16 0V80Z M16 0L42 26V48L16 22Z M42 26L68 0V22L42 48Z M68 0H84V64L68 80Z M68 80L84 64H112V80Z M120 64H136V80H120Z" fill="currentColor"/></svg>Martono Lab.</a>
-  <nav aria-label="Main">
-    <a href="#about">About</a><a href="#research">Research</a><a href="#news">News</a><a href="#member">Member</a><a href="#join">Students</a><a href="#publications">Publications</a><a href="#access">Access</a>
-  </nav>
   <div class="lang" role="group" aria-label="Language"><button id="bja" aria-pressed="true">JA</button><button id="ben" aria-pressed="false">EN</button></div>
+  <div class="menu">
+    <button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mpanel">Menu <i aria-hidden="true">▾</i></button>
+    <div class="mpanel" id="mpanel" role="navigation" aria-label="Main" hidden><a href="#about"><b>About</b><small>研究室について</small></a><a href="#research"><b>Research</b><small>研究内容</small></a><a href="#news"><b>News</b><small>ニュース</small></a><a href="#member"><b>Member</b><small>メンバー</small></a><a href="#join"><b>Students</b><small>配属希望の学生へ</small></a><a href="#publications"><b>Publications</b><small>研究業績</small></a><a href="#grants"><b>Grants</b><small>研究費・受賞</small></a><a href="#access"><b>Access</b><small>アクセス</small></a></div>
+  </div>
 </div></header>
 
 <main class="col" id="top">
@@ -268,7 +285,11 @@ html[data-lang=ja] .item p,html[data-lang=ja] .prose p{letter-spacing:.02em}
       <h3><span class="ja">こんな学生におすすめ</span><span class="en">This lab suits you if you</span></h3>
       <ul class="bl"><li><span class="ja">機械学習を実際の問題解決に使ってみたい</span><span class="en">want to use machine learning to solve real problems</span></li><li><span class="ja">動物・農業・スポーツなどの研究に興味がある</span><span class="en">are interested in animals, agriculture or sports</span></li><li><span class="ja">PythonやAIの実践的なスキルを身につけたい</span><span class="en">want practical Python and AI skills</span></li><li><span class="ja">海外の学生との交流やグループワークを経験したい</span><span class="en">want to work with students from abroad</span></li><li><span class="ja">英語に慣れたい・研究を国際的に発信したい</span><span class="en">want to get used to English and share research internationally</span></li></ul>
     </div>
- 
+    <div class="item">
+      <h3><span class="ja">配属希望者へ</span><span class="en">How to join</span></h3>
+      <ul class="bl"><li><span class="ja">定員：最大10名（予定）</span><span class="en">Up to 10 students (planned)</span></li><li><span class="ja">配属希望者は事前面談必須（対面、メールで予約）</span><span class="en">A meeting with Dr. Martono beforehand is required (in person; book by email)</span></li><li><span class="ja">希望者多数の場合はGPAと面談で選考</span><span class="en">If there are many applicants, selection is by GPA and the meeting</span></li><li><span class="ja">早めに連絡・面談した学生から優先的に配属を検討します</span><span class="en">Students who get in touch early are considered first</span></li><li><span class="ja">プログラミング能力の高さよりも、基本的なマナーとコミュニケーションを大切にする姿勢を重視します</span><span class="en">Good manners and communication matter more than advanced programming skills</span></li></ul>
+      <p class="note2"><span class="ja">お問い合わせ：ニケン・マルトノ（研究室：943A・943B）　niken.martono [at] rs.sus.ac.jp</span><span class="en">Contact: Niken Martono (lab rooms 943A and 943B), niken.martono [at] rs.sus.ac.jp</span></p>
+    </div>
     <div class="item">
       <h3><span class="ja">留学生の大学院進学希望者へ</span><span class="en">International students: graduate school</span></h3>
       <p><span class="ja">海外から大学院（修士課程：工学・マネジメント研究科）への進学を希望する方は、外国人留学生特別選抜の英語版募集要項をご確認ください。出願前にメールでご相談ください。</span><span class="en">If you are an international student interested in joining the lab as a Master’s student (Graduate School of Engineering and Management), see the Special Selection for International Students below, and please email Dr. Martono before applying.</span></p>
@@ -572,6 +593,16 @@ try{const s=localStorage.getItem('lang');if(s)setLang(s)}catch(e){}
  }
  /* opening a section from the menu or index expands it */
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(folds[id])folds[id](true)},true);
+}
+
+
+/* menu dropdown */
+{const b=document.getElementById('mbtn'),p=document.getElementById('mpanel');
+ const set=o=>{p.hidden=!o;b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',e=>{e.stopPropagation();set(p.hidden)});
+ p.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ document.addEventListener('click',e=>{if(!p.hidden&&!e.target.closest('.menu'))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});
 }
 
 }
